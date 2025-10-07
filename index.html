@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teerak - Study Dashboard</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="x2.css">
+</head>
+<body>
+
+    <section id="slide-1" class="slide active">
+        <header class="main-header">
+             <svg width="32" height="32" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M8 10H40" stroke="url(#paint0_linear_101_2)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M24 10V40" stroke="url(#paint0_linear_101_2)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+                    <defs>
+                        <linearGradient id="paint0_linear_101_2" x1="8" y1="10" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+                            <stop stop-color="#F53FA0"/>
+                            <stop offset="1" stop-color="#00ECFF"/>
+                        </linearGradient>
+                    </defs>
+                </svg>
+            <div class="logo">Teerak Study Dashboard</div>
+        </header>
+
+        <div class="hero-container">
+            <div class="hero-card">
+                <div class="hero-content">
+                    <h1 id="welcome-quote">"Loading inspiring words..."</h1>
+                    <div id="welcome-time-container">
+                        <span id="welcome-time-hour">00</span>:<span id="welcome-time-minute">00</span>:<span id="welcome-time-second">00</span> <span id="welcome-time-ampm">AM</span>
+                    </div>
+                    <button id="enter-dashboard-btn" class="cta-button">Enter Dashboard</button>
+                </div>
+                <div class="hero-image-upload-area">
+                    <div id="welcome-image-display">
+                        <img src="" alt="Welcome image">
+                    </div>
+                    <div class="image-controls">
+                        <button id="newOnlineImageBtn" class="secondary-button">New Image</button>
+                        <input type="file" id="welcomeImageUpload" accept="image/*" class="file-input">
+                        <label for="welcomeImageUpload" class="file-input-label">Choose Image</label>
+                        <button id="resetImageBtn" class="tertiary-button" data-clear>Reset</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="slide-2" class="slide">
+        <header class="dashboard-header">
+            <div class="logo">Teerak Study Dashboard</div>
+            <button id="back-to-welcome-btn">Go Back</button>
+        </header>
+        
+        <main class="dashboard-grid">
+            <div class="widget" id="weather-widget">
+                <h2>Weather</h2>
+                <div class="weather-card">
+                    <div class="weather-left">
+                        <div id="weather-icon" class="weather-icon">☀️</div>
+                        <div id="weather-temp" class="weather-temp">--°C</div>
+                    </div>
+                    <div class="weather-right">
+                        <div id="weather-city" class="weather-city">Loading...</div>
+                        <div id="weather-desc" class="weather-desc">--</div>
+                        <div id="time-info" class="weather-time">--:--</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="widget" id="countdown-widget">
+                <h2>Finals Exam Countdown</h2>
+                <input type="datetime-local" id="examDateInput">
+                <div id="timer">Not set</div>
+            </div>
+
+            <div class="widget" id="events-widget">
+                <h2>Upcoming Events</h2>
+                <ul id="eventList"></ul>
+                <div class="input-group">
+                    <input type="text" id="eventInput" placeholder="New event...">
+                    <input type="date" id="eventDateInput">
+                    <button id="addEventBtn">Add</button>
+                </div>
+            </div>
+
+            <div class="widget" id="tracker-widget">
+                <h2>Study Tracker</h2>
+                <button id="startStopBtn">Start Studying</button>
+                <p class="session-display">Current Session: <span id="sessionTimer">00:00:00</span></p>
+                <h3>Past Sessions:</h3>
+                <div class="session-list-container">
+                    <ul id="sessionList" class="session-list"></ul>
+                </div>
+            </div>
+
+            <div class="widget" id="music-widget">
+                <h2>Music Player</h2>
+                <div class="music-player">
+                    <div class="music-visualizer" id="musicVisualizer">
+                        <div class="music-title" aria-hidden="true"></div>
+                    </div>
+                    <div class="music-controls">
+                        <input type="file" id="musicFilesInput" accept="audio/*" multiple webkitdirectory directory />
+                        <div class="playlist" id="playlist"></div>
+                        <div class="controls-row">
+                            <button id="prevTrack">Prev</button>
+                            <button id="playPause">Play</button>
+                            <button id="nextTrack">Next</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="widget" id="notes-widget">
+                <h2>Important Notes</h2>
+                <textarea id="notesArea" placeholder="Write your notes here..."></textarea>
+                <button id="saveNotesBtn">Save Notes</button>
+            </div>
+        </main>
+    </section>
+
+    <div id="toast-container"></div>
+
+    <script src="x2.js"></script>
+</body>
+</html>

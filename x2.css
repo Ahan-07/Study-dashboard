@@ -1,0 +1,409 @@
+:root {
+    --dark-bg: #0F151A;
+    --pink-accent: #F53FA0;
+    --cyan-accent: #00ECFF;
+    --light-text: #FDF0F7;
+    --widget-bg: rgba(23, 27, 43, 0.45);
+    --border-color: rgba(253, 240, 247, 0.2);
+    --border-radius: 1rem;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--dark-bg);
+    background-image: radial-gradient(circle at 1% 1%, rgba(245, 63, 160, 0.3), transparent 30%),
+                      radial-gradient(circle at 99% 99%, rgba(0, 236, 255, 0.3), transparent 40%);
+    background-attachment: fixed;
+    font-family: 'Poppins', sans-serif;
+    color: var(--light-text);
+    overflow: auto; /* Allow page scrolling if content is taller than viewport */
+}
+
+/* --- Slide Management --- */
+.slide {
+    width: 100vw;
+    height: 100vh;
+    position: absolute;
+    top: 0;
+    left: 0;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.6s ease-in-out, visibility 0.6s;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto; /* allow slide to scroll if content exceeds viewport */
+}
+
+.slide.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* --- Headers & Logo --- */
+.main-header, .dashboard-header {
+    padding: 1.5rem 3rem;
+    display: flex;
+    justify-content: flex-start; /* keep svg at start */
+    align-items: center;
+    width: 100%;
+    position: relative; /* allow absolute centering of text logo */
+    z-index: 10; /* Ensure header is above content if needed */
+}
+
+/* Dashboard header: keep logo on left and push the back button to the right */
+.dashboard-header {
+    justify-content: space-between;
+}
+
+/* Ensure dashboard logo is not absolutely positioned like main header's logo */
+.dashboard-header .logo { position: static; transform: none; }
+
+/* Ensure header has a minimum height so absolutely positioned logo isn't clipped */
+.main-header { min-height: 64px; }
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: 700;
+    background: linear-gradient(90deg, var(--pink-accent), var(--cyan-accent));
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    cursor: default;
+}
+
+/* Center textual logo in header while leaving any inline SVG at the left */
+.main-header .logo {
+    position: absolute;
+    left: 50%;
+    top: 75%;
+    transform: translate(-50%, -50%); /* center both horizontally and vertically */
+}
+svg {
+    position: absolute;
+    top: 60%;
+}
+/* --- SLIDE 1: WELCOME SCREEN STYLES --- */
+#slide-1 {
+    justify-content: center; /* Center content vertically */
+    align-items: center; /* Center content horizontally */
+}
+
+.hero-container {
+    flex-grow: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    width: 100%; /* Ensure container fills space */
+}
+
+.hero-card {
+    width: 100%;
+    max-width: 1100px; /* Increased to make center larger */
+    min-height: 520px; /* Taller card for a more prominent center */
+    max-height: calc(100vh - 140px); /* prevent overflowing the viewport (header + padding) */
+    overflow: auto; /* allow internal scrolling if card content becomes too tall */
+    background: var(--widget-bg);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    display: flex;
+    align-items: center;
+    padding: 2rem;
+    animation: fadeIn 1s ease-out forwards;
+    gap: 2rem; /* Spacing between content and image */
+}
+
+/* Responsive: stack content on narrow screens and reduce sizes to prevent overflow */
+@media (max-width: 900px) {
+    .hero-card {
+        flex-direction: column;
+        gap: 1rem;
+        padding: 1.25rem;
+        max-width: 95%;
+        min-height: auto;
+        max-height: none;
+    }
+    .hero-content {
+        width: 100%;
+        flex: none;
+    }
+    .hero-image-upload-area {
+        width: 100%;
+        max-width: none;
+    }
+    #welcome-image-display {
+        height: 220px;
+    }
+    .main-header .logo {
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+    }
+}
+
+.hero-content {
+    flex: 2; /* Content takes more space */
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between; /* Space out items */
+    min-height: 250px; /* Ensure content has enough height */
+}
+
+.hero-content h1 {
+    font-size: 2rem; /* Slightly smaller for better fit */
+    line-height: 1.4;
+    margin-bottom: 1.5rem;
+    font-weight: 600;
+    flex-grow: 1; /* Allow quote to take available space */
+    display: flex; /* For vertical centering if content is short */
+    align-items: center; /* For vertical centering if content is short */
+}
+
+#welcome-time-container {
+    font-size: 2.2rem; /* Larger, more attractive clock */
+    font-weight: 300;
+    color: var(--cyan-accent);
+    text-shadow: 0 0 10px var(--cyan-accent);
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: baseline;
+    gap: 0.2rem;
+}
+#welcome-time-hour, #welcome-time-minute, #welcome-time-second {
+    font-weight: 600;
+}
+#welcome-time-ampm {
+    font-size: 1.2rem;
+    font-weight: 400;
+}
+
+
+.cta-button, button {
+    background: linear-gradient(90deg, var(--pink-accent), var(--cyan-accent));
+    color: white;
+    border: none;
+    padding: 14px 28px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    font-family: 'Poppins', sans-serif;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+    align-self: flex-start; /* Align button to start */
+}
+#resetImageBtn{
+    margin-top: 15px;
+}
+.cta-button:hover, button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 25px rgba(245, 63, 160, 0.5);
+}
+
+.hero-image-upload-area {
+    flex: 1; /* Image takes remaining space */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    max-width: 350px; /* Limit image width */
+    height: 100%;
+}
+
+#welcome-image-display {
+    width: 100%;
+    height: 250px; /* Fixed height for consistency */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: rgba(0,0,0,0.2);
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 1rem;
+    border: 1px dashed var(--border-color);
+}
+
+#welcome-image-display img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Cover the area, cropping if necessary */
+    border-radius: 8px;
+    filter: drop-shadow(0 0 20px rgba(0, 236, 255, 0.2));
+    transition: transform 0.3s ease;
+}
+
+#welcome-image-display img:hover {
+    transform: scale(1.02);
+}
+
+/* Custom File Input for Welcome Image */
+.file-input {
+    display: none;
+}
+.file-input-label {
+    background: var(--pink-accent);
+    color: white;
+    padding: 8px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: background 0.3s ease;
+}
+.file-input-label:hover {
+    background: var(--cyan-accent);
+}
+
+
+/* --- SLIDE 2: DASHBOARD STYLES (Minor adjustments) --- */
+#slide-2 {
+    overflow-y: auto;
+}
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 25px;
+    padding: 0 3rem 3rem 3rem;
+}
+
+.widget {
+    background: var(--widget-bg);
+    border-radius: var(--border-radius);
+    padding: 25px;
+    border: 1px solid var(--border-color);
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    display: flex;
+    flex-direction: column;
+    max-height: 60vh; /* prevent any widget from growing beyond viewport */
+    overflow: auto; /* allow internal scrolling when content overflows */
+}
+
+/* Weather card styling */
+.weather-card {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+}
+.weather-left { display:flex; flex-direction: column; align-items:center; justify-content:center; }
+.weather-icon { font-size: 3rem; filter: drop-shadow(0 4px 12px rgba(0,0,0,0.4)); }
+.weather-temp { font-size: 2.4rem; font-weight: 700; color: var(--cyan-accent); margin-top: 0.25rem; }
+.weather-right { display:flex; flex-direction:column; gap:0.25rem; }
+.weather-city { font-size: 1.2rem; font-weight:700; }
+.weather-desc { opacity: 0.9; }
+.weather-time { font-size: 0.95rem; color: rgba(253,240,247,0.6); }
+
+/* Music player styles */
+.music-player { display:flex; gap:1rem; align-items:center; }
+.music-visualizer { width: 60px; height: 60px; background: linear-gradient(180deg, rgba(245,63,160,0.15), rgba(0,236,255,0.15)); border-radius: 50%; display:flex; align-items:center; justify-content:center; overflow:hidden; }
+.music-visualizer::before { content: ''; display:block; width:6px; height:20px; background: var(--pink-accent); border-radius:4px; animation: pulse 0.9s infinite ease-in-out; }
+@keyframes pulse { 0% { transform: scaleY(0.6); } 50% { transform: scaleY(1.4); } 100% { transform: scaleY(0.6); } }
+.music-visualizer { position: relative; }
+.music-visualizer::after {
+    content: attr(data-title);
+    position: absolute;
+    bottom: -30px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 0.85rem;
+    color: rgba(253,240,247,0.85);
+    white-space: nowrap;
+    max-width: 180px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    pointer-events: none;
+}
+.music-visualizer.playing::after { color: var(--cyan-accent); }
+
+/* New title element (for marquee) */
+.music-title { position: absolute; bottom: -30px; left: 50%; transform: translateX(-50%); width: 180px; overflow: hidden; white-space: nowrap; color: rgba(253,240,247,0.9); font-size:0.85rem; }
+.music-title .marquee { display: inline-block; padding-left:100%; animation: scroll-left linear infinite; }
+.music-visualizer.playing .music-title .marquee { animation-duration: 10s; }
+@keyframes scroll-left { 0% { transform: translateX(0%); } 100% { transform: translateX(-100%); } }
+.music-title.hidden { display: none; }
+.music-controls { flex:1; display:flex; flex-direction:column; gap:0.5rem; }
+.playlist { max-height: 160px; overflow:auto; background: rgba(0,0,0,0.12); padding:8px; border-radius:6px; }
+.playlist { max-height: 160px; overflow:auto; background: rgba(0,0,0,0.12); padding:8px; border-radius:6px; display:none; }
+.playlist.visible { display:block; }
+.playlist .track { padding:6px 8px; border-radius:4px; margin-bottom:6px; cursor:pointer; }
+.playlist .track.active { background: linear-gradient(90deg, rgba(245,63,160,0.12), rgba(0,236,255,0.12)); }
+.controls-row { display:flex; gap:8px; }
+.controls-row button { padding:8px 12px; border-radius:6px; }
+
+h2 {
+    color: white;
+    border-bottom: 1px solid var(--pink-accent);
+    padding-bottom: 10px;
+    margin-top: 0;
+    font-weight: 600;
+}
+
+#countdown-widget #timer {
+    font-size: 2.5rem;
+    font-weight: 700;
+    text-align: center;
+    margin: auto 0;
+    color: var(--cyan-accent);
+    text-shadow: 0 0 15px var(--cyan-accent);
+}
+
+input, textarea {
+    background-color: rgba(0, 0, 0, 0.2);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 12px;
+    color: var(--light-text);
+    font-family: 'Poppins', sans-serif;
+    width: 100%;
+    margin-bottom: 10px;
+}
+input::placeholder, textarea::placeholder { color: rgba(253, 240, 247, 0.5); }
+input[type="date"], input[type="datetime-local"] { color-scheme: dark; }
+
+ul { list-style-type: none; padding-left: 0; }
+ul li {
+    background: rgba(0, 0, 0, 0.2);
+    padding: 10px; border-radius: 5px; margin-bottom: 8px;
+    display: flex; justify-content: space-between; align-items: center;
+}
+
+/* Session list container: limit height so only about 5 items visible; rest scroll */
+.session-list-container { max-height: 220px; overflow: auto; }
+.session-list { padding-right: 8px; }
+
+/* Thin custom scrollbar for widgets */
+.widget::-webkit-scrollbar, .session-list-container::-webkit-scrollbar { height: 8px; width: 8px; }
+.widget::-webkit-scrollbar-thumb, .session-list-container::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.08); border-radius: 8px; }
+.widget::-webkit-scrollbar-track, .session-list-container::-webkit-scrollbar-track { background: transparent; }
+.input-group { display: flex; gap: 10px; margin-top: auto; }
+.delete-btn {
+    background: var(--pink-accent);
+    border-radius: 5px;
+    padding: 5px 10px;
+    font-size: 0.8rem;
+}
+
+/* Weather widget on dashboard */
+#welcome-widget { background: transparent; backdrop-filter: none; border: none; box-shadow: none; text-align: center; }
+#welcome-widget #weather-info { font-size: 1.5rem; font-weight: 600; }
+#welcome-widget #time-info { font-size: 1.2rem; font-weight: 300; }
+
+/* --- Toast Notification (Unchanged) --- */
+#toast-container { position: fixed; bottom: 20px; right: 20px; z-index: 1000; }
+.toast {
+    background: linear-gradient(90deg, var(--cyan-accent), var(--pink-accent)); color: var(--dark-bg);
+    padding: 15px 20px; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    margin-top: 10px; font-weight: 600;
+    animation: slideIn 0.5s ease forwards, fadeOut 0.5s ease 2.5s forwards;
+}
+@keyframes slideIn { from { transform: translateX(100%); } to { transform: translateX(0); } }
+@keyframes fadeOut { from { opacity: 1; } to { opacity: 0; } }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
