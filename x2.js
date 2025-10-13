@@ -41,6 +41,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Local fallback study quotes (used if external API fails)
     const localQuotes = [
+        "Life is a soup and i'm a Fork",
+        "Success is peace of mind, which is a direct result of self-satisfaction in knowing you made the effort to become the best of which you are capable",
+        "Don't expect anyone to check if you're okay - people are too busy watching. But remember, your strength will always speak louder than their silence.",
+        "Sometimes nobody asks about your pain, and that's okay. The world may stay silent, but your soul knows how far you've come.",
+        "Don't wait for others to care heal yourself, rise for yourself. The right ones will find you when you've already learned to stand tall.",
+        "Life gets lighter when you stop expecting and start accepting: not everyone is meant to care, but you are always meant to grow.",
+        "Success is getting what you want; happiness is wanting what you get.",
         "Don't watch the clock; do what it does. Keep going.",
         "Success is the sum of small efforts repeated day in and day out.",
         "Study while others are sleeping; work while others are loafing; prepare while others are playing.",
@@ -625,5 +632,6 @@ document.addEventListener('DOMContentLoaded', () => {
         if (playlistVisible) playlistEl.classList.add('visible'); else playlistEl.classList.remove('visible');
         renderPlaylist();
     });
+
 
 });
